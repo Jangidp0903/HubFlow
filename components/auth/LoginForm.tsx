@@ -13,6 +13,7 @@ import {
   Mail,
   ShieldCheck,
 } from "lucide-react";
+import { PwaInstallButton } from "@/components/pwa/PwaInstallButton";
 import { useToast } from "@/components/ui/ToastProvider";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -255,6 +256,8 @@ export function LoginForm() {
               </div>
             </form>
           </div>
+
+          <PwaInstallButton variant="login" />
         </div>
       </main>
     </div>

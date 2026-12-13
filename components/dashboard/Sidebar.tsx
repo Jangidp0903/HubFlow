@@ -19,6 +19,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { PwaInstallButton } from "@/components/pwa/PwaInstallButton";
 import { NAV_ITEMS } from "@/data/dashboardData";
 import { AUTH_ROLE_LABELS, type AuthRole } from "@/lib/security/tokens";
 import type { NavSectionId } from "@/types/dashboard";
@@ -228,27 +229,33 @@ export function Sidebar({
       {/* Bottom Role / Hub Status */}
       <div className="shrink-0 border-t border-[#E5E7EB] p-2.5">
         {isCompact ? (
-          <div
-            title={`${statusCardTitle} · Live`}
-            className="mx-auto flex h-8 w-8 items-center justify-center rounded-lg border border-[#B7DBD2] bg-[#E8F3F0] text-[#166B5B]"
-          >
-            <Radio className="h-4 w-4" />
-          </div>
-        ) : (
-          <div className="flex items-center justify-between gap-2 rounded-lg border border-[#E5E7EB] bg-[#F7F9FA] px-3 py-2">
-            <div className="min-w-0">
-              <p className="text-[10px] font-semibold tracking-wider text-[#6B7280] uppercase">
-                {statusCardEyebrow}
-              </p>
-              <p className="truncate text-xs font-semibold text-[#1F2937]">
-                {statusCardTitle}
-              </p>
+          <>
+            <PwaInstallButton variant="compact-sidebar" />
+            <div
+              title={`${statusCardTitle} · Live`}
+              className="mx-auto flex h-8 w-8 items-center justify-center rounded-lg border border-[#B7DBD2] bg-[#E8F3F0] text-[#166B5B]"
+            >
+              <Radio className="h-4 w-4" />
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded border border-[#A7F3D0] bg-[#ECFDF5] px-1.5 py-0.5 text-[10px] font-semibold text-[#065F46]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#166B5B]" />
-              Live
-            </span>
-          </div>
+          </>
+        ) : (
+          <>
+            <PwaInstallButton variant="sidebar" />
+            <div className="flex items-center justify-between gap-2 rounded-lg border border-[#E5E7EB] bg-[#F7F9FA] px-3 py-2">
+              <div className="min-w-0">
+                <p className="text-[10px] font-semibold tracking-wider text-[#6B7280] uppercase">
+                  {statusCardEyebrow}
+                </p>
+                <p className="truncate text-xs font-semibold text-[#1F2937]">
+                  {statusCardTitle}
+                </p>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 rounded border border-[#A7F3D0] bg-[#ECFDF5] px-1.5 py-0.5 text-[10px] font-semibold text-[#065F46]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#166B5B]" />
+                Live
+              </span>
+            </div>
+          </>
         )}
       </div>
     </div>
@@ -262,7 +269,9 @@ export function Sidebar({
           collapsed ? "w-[72px]" : "w-64"
         }`}
       >
-        <div className="sticky top-0 h-dvh">{sidebarBody(collapsed, false)}</div>
+        <div className="sticky top-0 h-dvh pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+          {sidebarBody(collapsed, false)}
+        </div>
       </aside>
 
       {/* Mobile Drawer Overlay */}
@@ -277,7 +286,7 @@ export function Sidebar({
             className="fixed inset-0 bg-[#1F2937]/40 backdrop-blur-[1px]"
             onClick={onCloseMobile}
           />
-          <aside className="relative z-10 h-dvh w-[min(82vw,17.5rem)] border-r border-[#E5E7EB] bg-white shadow-xl">
+          <aside className="relative z-10 h-dvh w-[min(82vw,17.5rem)] border-r border-[#E5E7EB] bg-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] shadow-xl">
             {sidebarBody(false, true)}
           </aside>
         </div>

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronRight, Loader2, LogOut, Menu, Search, X } from "lucide-react";
+import { PwaInstallButton } from "@/components/pwa/PwaInstallButton";
 import { useToast } from "@/components/ui/ToastProvider";
 import { AUTH_ROLE_LABELS, type AuthRole } from "@/lib/security/tokens";
 
@@ -60,7 +61,7 @@ export function Header({
   const showMobileSearchRow = mobileSearchOpen || searchQuery.length > 0;
 
   return (
-    <header className="sticky top-0 z-30 shrink-0 border-b border-[#E5E7EB] bg-white print:hidden">
+    <header className="sticky top-0 z-30 shrink-0 border-b border-[#E5E7EB] bg-white pt-[env(safe-area-inset-top)] print:hidden">
       <div className="flex h-14 items-center justify-between gap-2 px-3 sm:h-16 sm:gap-3 sm:px-6">
         {/* Left: Mobile Toggle + Breadcrumb Title */}
         <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
@@ -90,6 +91,8 @@ export function Header({
 
         {/* Right: Search & Profile */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <PwaInstallButton variant="header" />
+
           {/* Mobile Search Toggle */}
           <button
             type="button"
