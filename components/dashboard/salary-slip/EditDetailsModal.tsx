@@ -50,7 +50,7 @@ export function EditDetailsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 print:hidden"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 print:hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Edit Salary Slip Details"
@@ -62,8 +62,8 @@ export function EditDetailsModal({
 
       <div className="relative z-10 flex max-h-[85dvh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-[#CBD5E1] bg-white shadow-xl">
         {/* Modal Header */}
-        <div className="flex shrink-0 items-center justify-between border-b border-[#E5E7EB] bg-[#F8FAFC] px-5 py-3.5">
-          <div>
+        <div className="flex shrink-0 items-start justify-between gap-2 border-b border-[#E5E7EB] bg-[#F8FAFC] px-4 py-3 sm:items-center sm:px-5 sm:py-3.5">
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold text-[#0F294A]">
               Company &amp; Salary Slip Details
             </h2>
@@ -72,20 +72,21 @@ export function EditDetailsModal({
               monthly figures.
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={onResetAll}
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-2.5 text-xs font-medium text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F294A]"
+              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-2.5 text-xs font-medium whitespace-nowrap text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F294A]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>Reset All</span>
+              <span className="hidden sm:inline">Reset All</span>
+              <span className="sm:hidden">Reset</span>
             </button>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F294A]"
+              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F294A]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -93,8 +94,8 @@ export function EditDetailsModal({
         </div>
 
         {/* Month Selector inside Modal */}
-        <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-[#E5E7EB] bg-white px-5 py-2.5">
-          <span className="text-xs font-medium text-[#64748B]">
+        <div className="no-scrollbar flex shrink-0 items-center gap-2 overflow-x-auto border-b border-[#E5E7EB] bg-white px-4 py-2.5 sm:flex-wrap sm:px-5">
+          <span className="shrink-0 text-xs font-medium text-[#64748B]">
             Editing Month:
           </span>
           {SALARY_MONTH_PRESETS.map((preset) => {
@@ -104,7 +105,7 @@ export function EditDetailsModal({
                 key={preset.id}
                 type="button"
                 onClick={() => onSelectEditingMonth(preset.id)}
-                className={`cursor-pointer rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${
+                className={`shrink-0 cursor-pointer rounded-md border px-2.5 py-1 text-xs font-semibold whitespace-nowrap transition-colors ${
                   active
                     ? "border-[#0F294A] bg-[#0F294A] text-white"
                     : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#0F294A] hover:text-[#0F294A]"
@@ -117,7 +118,7 @@ export function EditDetailsModal({
         </div>
 
         {/* Scrollable Editor Body */}
-        <div className="min-h-0 flex-1 overflow-y-auto p-4">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 sm:p-4">
           <SalarySlipEditor
             data={slipData}
             onUpdateCompany={onUpdateCompany}
@@ -131,11 +132,11 @@ export function EditDetailsModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="flex shrink-0 items-center justify-end border-t border-[#E5E7EB] bg-[#F8FAFC] px-5 py-3">
+        <div className="flex shrink-0 items-center justify-end border-t border-[#E5E7EB] bg-[#F8FAFC] px-4 py-3 sm:px-5">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-9 cursor-pointer items-center rounded-md bg-[#0F294A] px-4 text-xs font-semibold text-white hover:bg-[#1E3A5F]"
+            className="inline-flex h-9 w-full cursor-pointer items-center justify-center rounded-md bg-[#0F294A] px-4 text-xs font-semibold text-white hover:bg-[#1E3A5F] sm:w-auto"
           >
             Done
           </button>

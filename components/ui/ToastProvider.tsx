@@ -222,7 +222,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         role="region"
         aria-label="Toast notifications"
         aria-live="polite"
-        className="pointer-events-none fixed top-4 right-4 z-[60] flex w-[calc(100vw-2rem)] max-w-sm flex-col gap-2.5 print:hidden"
+        className="pointer-events-none fixed top-3 right-3 z-[60] flex w-[calc(100vw-1.5rem)] max-w-sm flex-col gap-2 sm:top-4 sm:right-4 sm:w-[calc(100vw-2rem)] sm:gap-2.5 print:hidden"
       >
         {toasts.map((entry) => (
           <div key={entry.id} className="pointer-events-auto">

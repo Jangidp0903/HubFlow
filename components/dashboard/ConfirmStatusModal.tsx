@@ -30,14 +30,14 @@ export function ConfirmStatusModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F2937]/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F2937]/40 p-3 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-status-title"
     >
       <div className="w-full max-w-sm rounded-lg border border-[#E5E7EB] bg-white">
-        <div className="flex items-start justify-between gap-3 border-b border-[#E5E7EB] px-5 py-4">
-          <div className="flex items-start gap-3">
+        <div className="flex items-start justify-between gap-3 border-b border-[#E5E7EB] px-4 py-3.5 sm:px-5 sm:py-4">
+          <div className="flex min-w-0 items-start gap-3">
             <div
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
                 isDanger
@@ -51,7 +51,7 @@ export function ConfirmStatusModal({
                 <ShieldCheck className="h-4 w-4" />
               )}
             </div>
-            <div>
+            <div className="min-w-0">
               <h2
                 id="confirm-status-title"
                 className="text-sm font-semibold text-[#1F2937]"
@@ -75,7 +75,7 @@ export function ConfirmStatusModal({
           </button>
         </div>
 
-        <div className="flex items-center justify-end gap-2 px-5 py-3.5">
+        <div className="flex items-center justify-end gap-2 px-4 py-3 sm:px-5 sm:py-3.5 [&>button]:flex-1 sm:[&>button]:flex-initial">
           <button
             type="button"
             onClick={onCancel}

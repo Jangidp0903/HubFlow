@@ -25,7 +25,7 @@ export function SalarySlipPreview({
         breakAfter ? "print:break-after-page" : ""
       }`}
     >
-      <div className="p-6 sm:p-8 print:p-[12mm]">
+      <div className="p-4 sm:p-8 print:p-[12mm]">
         {/* Simple Header */}
         <header className="flex flex-col justify-between gap-2 border-b border-[#D1D5DB] pb-3 sm:flex-row sm:items-start">
           <div className="min-w-0">
@@ -92,7 +92,7 @@ export function SalarySlipPreview({
         {/* Simple Single Vertical Salary Table */}
         <section className="mt-4 border border-[#D1D5DB]">
           {/* Earnings */}
-          <div className="flex items-center justify-between border-b border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2 text-xs font-semibold text-[#111827] uppercase">
+          <div className="flex items-center justify-between border-b border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-xs font-semibold text-[#111827] uppercase sm:px-3.5">
             <span>Earnings</span>
             <span>Amount (₹)</span>
           </div>
@@ -107,7 +107,7 @@ export function SalarySlipPreview({
               amount={formatINR(data.earnings.specialAllowance)}
             />
           </div>
-          <div className="flex items-center justify-between border-t border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2 text-xs font-semibold text-[#111827]">
+          <div className="flex items-center justify-between border-t border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-xs font-semibold text-[#111827] sm:px-3.5">
             <span>Gross Salary</span>
             <span className="tabular-nums">
               {formatINR(calculations.grossSalary)}
@@ -115,7 +115,7 @@ export function SalarySlipPreview({
           </div>
 
           {/* Employee Deductions */}
-          <div className="flex items-center justify-between border-y border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2 text-xs font-semibold text-[#111827] uppercase">
+          <div className="flex items-center justify-between border-y border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-xs font-semibold text-[#111827] uppercase sm:px-3.5">
             <span>Employee Deductions</span>
             <span>Amount (₹)</span>
           </div>
@@ -129,7 +129,7 @@ export function SalarySlipPreview({
               amount={formatINR(data.employeeDeductions.employeeEsi)}
             />
           </div>
-          <div className="flex items-center justify-between border-t border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2 text-xs font-semibold text-[#111827]">
+          <div className="flex items-center justify-between border-t border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-xs font-semibold text-[#111827] sm:px-3.5">
             <span>Total Deductions</span>
             <span className="tabular-nums">
               {formatINR(calculations.totalDeductions)}
@@ -137,7 +137,7 @@ export function SalarySlipPreview({
           </div>
 
           {/* Employer Contributions */}
-          <div className="flex items-center justify-between border-y border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2 text-xs font-semibold text-[#111827] uppercase">
+          <div className="flex items-center justify-between border-y border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-xs font-semibold text-[#111827] uppercase sm:px-3.5">
             <span>Employer Contributions</span>
             <span>Amount (₹)</span>
           </div>
@@ -151,7 +151,7 @@ export function SalarySlipPreview({
               amount={formatINR(data.employerContributions.employerEsi)}
             />
           </div>
-          <div className="flex items-center justify-between border-t border-[#D1D5DB] bg-[#F9FAFB] px-3.5 py-2 text-xs font-semibold text-[#111827]">
+          <div className="flex items-center justify-between border-t border-[#D1D5DB] bg-[#F9FAFB] px-3 py-2 text-xs font-semibold text-[#111827] sm:px-3.5">
             <span>Total Employer Contribution</span>
             <span className="tabular-nums">
               {formatINR(calculations.totalEmployerContributions)}
@@ -160,13 +160,13 @@ export function SalarySlipPreview({
 
           {/* Net Salary & Total CTC */}
           <div className="divide-y divide-[#D1D5DB] border-t border-[#D1D5DB] bg-[#F3F4F6]">
-            <div className="flex items-center justify-between gap-3 px-3.5 py-3 text-sm font-bold text-[#111827]">
+            <div className="flex items-center justify-between gap-3 px-3 py-3 text-sm font-bold text-[#111827] sm:px-3.5">
               <span>Net Salary</span>
               <span className="tabular-nums">
                 {formatINR(data.actualSalaryCredited)}
               </span>
             </div>
-            <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 text-sm font-bold text-[#111827]">
+            <div className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm font-bold text-[#111827] sm:px-3.5">
               <span>Total CTC </span>
               <span className="tabular-nums">
                 {formatINR(calculations.totalCtc)}
@@ -189,10 +189,10 @@ function InfoRow({
   bold?: boolean;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 px-3.5 py-2">
-      <span className="text-[#4B5563]">{label}</span>
+    <div className="flex items-start justify-between gap-3 px-3 py-2 sm:items-center sm:px-3.5">
+      <span className="shrink-0 text-[#4B5563]">{label}</span>
       <span
-        className={`text-right ${
+        className={`min-w-0 text-right break-words ${
           bold ? "font-semibold text-[#111827]" : "font-medium text-[#111827]"
         }`}
       >
@@ -204,9 +204,9 @@ function InfoRow({
 
 function AmountRow({ label, amount }: { label: string; amount: string }) {
   return (
-    <div className="flex items-center justify-between gap-3 px-3.5 py-2">
+    <div className="flex items-center justify-between gap-3 px-3 py-2 sm:px-3.5">
       <span className="text-[#374151]">{label}</span>
-      <span className="font-medium tabular-nums text-[#111827]">{amount}</span>
+      <span className="shrink-0 font-medium tabular-nums text-[#111827]">{amount}</span>
     </div>
   );
 }

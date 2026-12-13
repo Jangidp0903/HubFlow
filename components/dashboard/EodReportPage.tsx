@@ -158,17 +158,17 @@ export function EodReportPage({
       </div>
 
       {/* Header Bar */}
-      <div className="rounded-lg border border-[#E5E7EB] bg-white px-5 py-4 print:hidden">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
+      <div className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-3.5 sm:px-5 sm:py-4 print:hidden">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#B7DBD2] bg-[#E8F3F0] text-[#166B5B]">
               <ClipboardCheck className="h-4 w-4" />
             </div>
-            <div>
-              <h2 className="text-sm font-semibold text-[#1F2937]">
+            <div className="min-w-0">
+              <h2 className="truncate text-sm font-semibold text-[#1F2937]">
                 EOD Report
               </h2>
-              <p className="text-xs text-[#6B7280]">
+              <p className="truncate text-xs text-[#6B7280]">
                 {isHubScoped
                   ? `Daily summary for ${userHubName || "your hub"}`
                   : "Daily operations & closing stock summary"}
@@ -176,71 +176,79 @@ export function EodReportPage({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <input
-              type="date"
-              value={selectedDate}
-              onChange={(e) => {
-                if (e.target.value) {
-                  setLoading(true);
-                  setSelectedDate(e.target.value);
-                }
-              }}
-              aria-label="Select EOD report date"
-              className="h-8 rounded-md border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#1F2937] focus:border-[#166B5B] focus:outline-none"
-            />
-
-            {!isHubScoped && (
-              <select
-                value={selectedHubId}
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+            <div
+              className={`grid gap-2 sm:flex sm:items-center ${
+                !isHubScoped ? "grid-cols-2" : "grid-cols-1"
+              }`}
+            >
+              <input
+                type="date"
+                value={selectedDate}
                 onChange={(e) => {
-                  setLoading(true);
-                  setSelectedHubId(e.target.value);
+                  if (e.target.value) {
+                    setLoading(true);
+                    setSelectedDate(e.target.value);
+                  }
                 }}
-                aria-label="Filter EOD report by hub"
-                className="h-8 cursor-pointer rounded-md border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#1F2937] focus:border-[#166B5B] focus:outline-none"
-              >
-                <option value="">All Hubs</option>
-                {(report?.hubs ?? []).map((hub) => (
-                  <option key={hub.id} value={hub.id}>
-                    {hub.hubName}
-                  </option>
-                ))}
-              </select>
-            )}
-
-            <button
-              type="button"
-              onClick={handleRefresh}
-              disabled={loading}
-              aria-label="Refresh EOD report"
-              title="Refresh"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F7F9FA] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <RefreshCw
-                className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+                aria-label="Select EOD report date"
+                className="h-8 w-full min-w-0 rounded-md border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#1F2937] focus:border-[#166B5B] focus:outline-none sm:w-auto"
               />
-            </button>
 
-            <button
-              type="button"
-              onClick={() => void handleCopySummary()}
-              disabled={loading || !report}
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-white px-3 text-xs font-semibold text-[#1F2937] hover:bg-[#F7F9FA] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <Copy className="h-3.5 w-3.5 text-[#166B5B]" />
-              <span>Copy</span>
-            </button>
+              {!isHubScoped && (
+                <select
+                  value={selectedHubId}
+                  onChange={(e) => {
+                    setLoading(true);
+                    setSelectedHubId(e.target.value);
+                  }}
+                  aria-label="Filter EOD report by hub"
+                  className="h-8 w-full min-w-0 cursor-pointer rounded-md border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#1F2937] focus:border-[#166B5B] focus:outline-none sm:w-auto"
+                >
+                  <option value="">All Hubs</option>
+                  {(report?.hubs ?? []).map((hub) => (
+                    <option key={hub.id} value={hub.id}>
+                      {hub.hubName}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
 
-            <button
-              type="button"
-              onClick={() => window.print()}
-              disabled={loading || !report}
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-[#166B5B] px-3 text-xs font-semibold text-white hover:bg-[#115447] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <Printer className="h-3.5 w-3.5" />
-              <span>Print</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleRefresh}
+                disabled={loading}
+                aria-label="Refresh EOD report"
+                title="Refresh"
+                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F7F9FA] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <RefreshCw
+                  className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+                />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void handleCopySummary()}
+                disabled={loading || !report}
+                className="inline-flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#E5E7EB] bg-white px-3 text-xs font-semibold text-[#1F2937] whitespace-nowrap hover:bg-[#F7F9FA] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-initial"
+              >
+                <Copy className="h-3.5 w-3.5 text-[#166B5B]" />
+                <span>Copy</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => window.print()}
+                disabled={loading || !report}
+                className="inline-flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#166B5B] px-3 text-xs font-semibold text-white whitespace-nowrap hover:bg-[#115447] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-initial"
+              >
+                <Printer className="h-3.5 w-3.5" />
+                <span>Print</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -258,16 +266,16 @@ export function EodReportPage({
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             {/* Card 1: Today's Operations */}
             <div className="rounded-lg border border-[#E5E7EB] bg-white">
-              <div className="flex items-center justify-between border-b border-[#E5E7EB] px-5 py-3.5">
+              <div className="flex items-center justify-between gap-2 border-b border-[#E5E7EB] px-4 py-3 sm:px-5 sm:py-3.5">
                 <h3 className="text-sm font-semibold text-[#1F2937]">
                   Today&apos;s Operations
                 </h3>
-                <span className="text-xs font-medium text-[#6B7280]">
+                <span className="shrink-0 text-xs font-medium text-[#6B7280]">
                   {formatDisplayDate(report.date)}
                 </span>
               </div>
-              <div className="divide-y divide-[#E5E7EB] px-5 text-sm">
-                <div className="flex items-center justify-between py-3">
+              <div className="divide-y divide-[#E5E7EB] px-4 text-sm sm:px-5">
+                <div className="flex items-center justify-between gap-3 py-3">
                   <div>
                     <p className="font-medium text-[#1F2937]">Deployments</p>
                     <p className="text-xs text-[#6B7280]">
@@ -312,16 +320,16 @@ export function EodReportPage({
 
             {/* Card 2: Closing Stock */}
             <div className="rounded-lg border border-[#E5E7EB] bg-white">
-              <div className="flex items-center justify-between border-b border-[#E5E7EB] px-5 py-3.5">
+              <div className="flex items-center justify-between gap-2 border-b border-[#E5E7EB] px-4 py-3 sm:px-5 sm:py-3.5">
                 <h3 className="text-sm font-semibold text-[#1F2937]">
                   Closing Stock
                 </h3>
-                <span className="text-xs font-semibold text-[#1F2937]">
+                <span className="shrink-0 text-xs font-semibold text-[#1F2937]">
                   Total Fleet: {report.closingStock.totalFleet}
                 </span>
               </div>
-              <div className="divide-y divide-[#E5E7EB] px-5 text-sm">
-                <div className="flex items-center justify-between py-3">
+              <div className="divide-y divide-[#E5E7EB] px-4 text-sm sm:px-5">
+                <div className="flex items-center justify-between gap-3 py-3">
                   <p className="font-medium text-[#1F2937]">RFD (Ready)</p>
                   <span className="text-base font-bold text-[#065F46]">
                     {report.closingStock.rfd}

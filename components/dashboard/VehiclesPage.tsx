@@ -154,16 +154,16 @@ export function VehiclesPage({ canManage, userHubName }: VehiclesPageProps) {
     <div className="space-y-4">
       <div className="rounded-lg border border-[#E5E7EB] bg-white">
         {/* Header Bar */}
-        <div className="flex flex-col gap-3 border-b border-[#E5E7EB] px-5 py-4 xl:flex-row xl:items-center xl:justify-between">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-col gap-3 border-b border-[#E5E7EB] px-4 py-3.5 sm:px-5 sm:py-4 xl:flex-row xl:items-center xl:justify-between">
+          <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#B7DBD2] bg-[#E8F3F0] text-[#166B5B]">
               <Truck className="h-4 w-4" />
             </div>
-            <div>
-              <h2 className="text-sm font-semibold text-[#1F2937]">
+            <div className="min-w-0">
+              <h2 className="truncate text-sm font-semibold text-[#1F2937]">
                 Vehicle Directory
               </h2>
-              <p className="text-xs text-[#6B7280]">
+              <p className="truncate text-xs text-[#6B7280]">
                 {canManage
                   ? userHubName
                     ? `Manage fleet vehicles for ${userHubName}`
@@ -173,50 +173,54 @@ export function VehiclesPage({ canManage, userHubName }: VehiclesPageProps) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {(["All", ...VEHICLE_STATUSES] as const).map((status) => (
-              <button
-                key={status}
-                type="button"
-                onClick={() => setStatusFilter(status)}
-                className={`cursor-pointer rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                  statusFilter === status
-                    ? "border-[#166B5B] bg-[#166B5B] text-white"
-                    : "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F7F9FA]"
-                }`}
-              >
-                {status}
-              </button>
-            ))}
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
+              {(["All", ...VEHICLE_STATUSES] as const).map((status) => (
+                <button
+                  key={status}
+                  type="button"
+                  onClick={() => setStatusFilter(status)}
+                  className={`shrink-0 cursor-pointer rounded-md border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+                    statusFilter === status
+                      ? "border-[#166B5B] bg-[#166B5B] text-white"
+                      : "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F7F9FA]"
+                  }`}
+                >
+                  {status}
+                </button>
+              ))}
+            </div>
 
-            <button
-              type="button"
-              onClick={handleRefresh}
-              disabled={loading}
-              aria-label="Refresh vehicle list"
-              title="Refresh"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F7F9FA] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <RefreshCw
-                className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
-              />
-            </button>
-
-            {canManage && (
+            <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={handleOpenCreate}
-                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-[#166B5B] px-3 text-xs font-semibold text-white hover:bg-[#115447]"
+                onClick={handleRefresh}
+                disabled={loading}
+                aria-label="Refresh vehicle list"
+                title="Refresh"
+                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F7F9FA] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <Plus className="h-3.5 w-3.5" />
-                Add Vehicle
+                <RefreshCw
+                  className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+                />
               </button>
-            )}
+
+              {canManage && (
+                <button
+                  type="button"
+                  onClick={handleOpenCreate}
+                  className="inline-flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#166B5B] px-3 text-xs font-semibold text-white whitespace-nowrap hover:bg-[#115447] sm:flex-initial"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  Add Vehicle
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
         {/* Table Format Across All Devices */}
-        <div className="no-scrollbar overflow-x-auto">
+        <div className="no-scrollbar overflow-x-auto touch-pan-x">
           <table className="w-full min-w-[880px] border-collapse text-left whitespace-nowrap">
             <thead>
               <tr className="border-b border-[#E5E7EB] bg-[#F7F9FA] text-[11px] font-semibold tracking-wider text-[#6B7280] uppercase">

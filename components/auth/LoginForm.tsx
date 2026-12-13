@@ -92,7 +92,7 @@ export function LoginForm() {
   };
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-[#F7F9FA] text-[#1F2937]">
+    <div className="flex min-h-dvh w-full overflow-x-clip bg-[#F7F9FA] text-[#1F2937]">
       {/* Left Welcome & Access Panel */}
       <aside className="hidden w-[44%] flex-col justify-between border-r border-[#115447] bg-[#166B5B] p-10 text-white lg:flex xl:p-12">
         <div className="flex items-center gap-3">
@@ -134,7 +134,7 @@ export function LoginForm() {
       </aside>
 
       {/* Right Login Form Panel */}
-      <main className="flex flex-1 flex-col items-center justify-center overflow-hidden p-4 sm:p-6">
+      <main className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-6 sm:p-6">
         <div className="w-full max-w-[400px]">
           {/* Mobile Brand Header */}
           <div className="mb-5 flex items-center justify-between lg:hidden">
@@ -151,7 +151,7 @@ export function LoginForm() {
             </div>
           </div>
 
-          <div className="rounded-lg border border-[#E5E7EB] bg-white p-6 sm:p-7">
+          <div className="rounded-lg border border-[#E5E7EB] bg-white p-5 sm:p-7">
             <div className="border-b border-[#E5E7EB] pb-5">
               <p className="text-[11px] font-semibold tracking-wider text-[#166B5B] uppercase">
                 Account Sign In

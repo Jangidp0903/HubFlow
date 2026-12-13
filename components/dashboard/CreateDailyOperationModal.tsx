@@ -812,7 +812,7 @@ export function CreateDailyOperationModal({
                           </span>
                         </div>
                         {vehicle.activeAssignment && (
-                          <span className="shrink-0 text-[11px] text-[#6B7280]">
+                          <span className="max-w-[42%] shrink-0 truncate text-[11px] text-[#6B7280]">
                             {vehicle.activeAssignment.partyType}
                             {vehicle.activeAssignment.partyName
                               ? `: ${vehicle.activeAssignment.partyName}`
@@ -836,9 +836,9 @@ export function CreateDailyOperationModal({
                 <button
                   type="button"
                   onClick={handleOpenNewVehiclePanel}
-                  className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-md border border-dashed border-[#166B5B] bg-[#E8F3F0]/60 px-3 py-2 text-xs font-semibold text-[#166B5B] hover:bg-[#E8F3F0]"
+                  className="flex w-full cursor-pointer flex-wrap items-center justify-center gap-1.5 rounded-md border border-dashed border-[#166B5B] bg-[#E8F3F0]/60 px-3 py-2 text-center text-xs font-semibold break-words text-[#166B5B] hover:bg-[#E8F3F0]"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-3.5 w-3.5 shrink-0" />
                   <span>
                     Vehicle not in list? Add &amp; {operationType} &quot;
                     {deployedSearch.trim().toUpperCase()}&quot;

@@ -203,7 +203,7 @@ export function SalarySlipPage() {
       {/* Compact PDF Document Toolbar */}
       <div className="rounded-lg border border-[#CBD5E1] bg-white px-4 py-3.5 shadow-xs sm:px-5 print:hidden">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0F294A] text-white">
               <FileText className="h-4 w-4" />
             </div>
@@ -218,13 +218,13 @@ export function SalarySlipPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
             {/* Month View Switcher */}
-            <div className="inline-flex flex-wrap items-center rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] p-0.5">
+            <div className="grid w-full grid-cols-2 gap-1 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] p-1 min-[440px]:grid-cols-4 sm:inline-flex sm:w-auto sm:gap-0 sm:p-0.5">
               <button
                 type="button"
                 onClick={() => setViewFilter("all")}
-                className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+                className={`cursor-pointer rounded-md px-2.5 py-1 text-center text-xs font-semibold whitespace-nowrap transition-colors ${
                   viewFilter === "all"
                     ? "bg-[#0F294A] text-white"
                     : "text-[#475569] hover:text-[#0F294A]"
@@ -237,7 +237,7 @@ export function SalarySlipPage() {
                   key={preset.id}
                   type="button"
                   onClick={() => setViewFilter(preset.id)}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
+                  className={`cursor-pointer rounded-md px-2.5 py-1 text-center text-xs font-semibold whitespace-nowrap transition-colors ${
                     viewFilter === preset.id
                       ? "bg-[#0F294A] text-white"
                       : "text-[#475569] hover:text-[#0F294A]"
@@ -248,43 +248,45 @@ export function SalarySlipPage() {
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={() => handleOpenEdit()}
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#334155] hover:bg-[#F8FAFC] hover:text-[#0F294A]"
-            >
-              <Pencil className="h-3.5 w-3.5" />
-              <span>Edit Details</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2 [&>button]:flex-1 [&>button]:justify-center sm:[&>button]:flex-initial">
+              <button
+                type="button"
+                onClick={() => handleOpenEdit()}
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#334155] whitespace-nowrap hover:bg-[#F8FAFC] hover:text-[#0F294A]"
+              >
+                <Pencil className="h-3.5 w-3.5" />
+                <span>Edit Details</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#0F294A] hover:bg-[#F8FAFC]"
-            >
-              <Printer className="h-3.5 w-3.5" />
-              <span>Print</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#0F294A] whitespace-nowrap hover:bg-[#F8FAFC]"
+              >
+                <Printer className="h-3.5 w-3.5" />
+                <span>Print</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => void handleDownloadPrimary()}
-              disabled={downloadingId !== null}
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-[#0F294A] px-3.5 text-xs font-semibold text-white hover:bg-[#1E3A5F] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {downloadingId === "primary" ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <Download className="h-3.5 w-3.5" />
-              )}
-              <span>
-                {downloadingId === "primary"
-                  ? "Exporting..."
-                  : viewFilter === "all"
-                    ? "Download 3-Month PDF"
-                    : "Download PDF"}
-              </span>
-            </button>
+              <button
+                type="button"
+                onClick={() => void handleDownloadPrimary()}
+                disabled={downloadingId !== null}
+                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-[#0F294A] px-3.5 text-xs font-semibold text-white whitespace-nowrap hover:bg-[#1E3A5F] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {downloadingId === "primary" ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Download className="h-3.5 w-3.5" />
+                )}
+                <span>
+                  {downloadingId === "primary"
+                    ? "Exporting..."
+                    : viewFilter === "all"
+                      ? "Download 3-Month PDF"
+                      : "Download PDF"}
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -299,7 +301,7 @@ export function SalarySlipPage() {
           return (
             <div key={entry.data.monthId}>
               {/* List Item Header (Hidden in Print) */}
-              <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-6 py-2.5 print:hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 sm:px-6 print:hidden">
                 <span className="text-xs font-semibold text-[#0F294A]">
                   {pageNum}. {entry.data.monthLabel}
                 </span>

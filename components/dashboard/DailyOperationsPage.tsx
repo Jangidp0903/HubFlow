@@ -264,84 +264,84 @@ export function DailyOperationsPage({
   return (
     <div className="space-y-4">
       {/* Daily Summary KPI Strip */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="rounded-lg border border-[#E5E7EB] bg-white p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold tracking-wider text-[#6B7280] uppercase">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-3 xl:grid-cols-5">
+        <div className="rounded-lg border border-[#E5E7EB] bg-white p-3.5 sm:p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate text-[11px] font-semibold tracking-wider text-[#6B7280] uppercase">
               Deployments
             </span>
-            <Truck className="h-4 w-4 text-[#166B5B]" />
+            <Truck className="h-4 w-4 shrink-0 text-[#166B5B]" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-[#1F2937]">
+          <p className="mt-1.5 text-xl font-bold text-[#1F2937] sm:text-2xl">
             {summary.totalDeployments}
           </p>
-          <p className="mt-1 text-xs text-[#6B7280]">
+          <p className="mt-1 text-[11px] text-[#6B7280] sm:text-xs">
             Rider: <span className="font-semibold text-[#1F2937]">{summary.riderDeployments}</span>{" "}
             · Vendor: <span className="font-semibold text-[#1F2937]">{summary.vendorDeployments}</span>
           </p>
         </div>
 
-        <div className="rounded-lg border border-[#E5E7EB] bg-white p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold tracking-wider text-[#6B7280] uppercase">
+        <div className="rounded-lg border border-[#E5E7EB] bg-white p-3.5 sm:p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate text-[11px] font-semibold tracking-wider text-[#6B7280] uppercase">
               Returns
             </span>
-            <RotateCcw className="h-4 w-4 text-[#065F46]" />
+            <RotateCcw className="h-4 w-4 shrink-0 text-[#065F46]" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-[#1F2937]">
+          <p className="mt-1.5 text-xl font-bold text-[#1F2937] sm:text-2xl">
             {summary.totalReturns}
           </p>
-          <p className="mt-1 text-xs text-[#6B7280]">
-            Rider: <span className="font-semibold text-[#1F2937]">{summary.riderReturns}</span>{" "}
-            · Vendor: <span className="font-semibold text-[#1F2937]">{summary.vendorReturns}</span>{" "}
+          <p className="mt-1 text-[11px] text-[#6B7280] sm:text-xs">
+            R: <span className="font-semibold text-[#1F2937]">{summary.riderReturns}</span>{" "}
+            · V: <span className="font-semibold text-[#1F2937]">{summary.vendorReturns}</span>{" "}
             · RSA: <span className="font-semibold text-[#1F2937]">{summary.rsaReturns}</span>
           </p>
         </div>
 
-        <div className="rounded-lg border border-[#E5E7EB] bg-white p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold tracking-wider text-[#6B7280] uppercase">
+        <div className="rounded-lg border border-[#E5E7EB] bg-white p-3.5 sm:p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate text-[11px] font-semibold tracking-wider text-[#6B7280] uppercase">
               Recoveries
             </span>
-            <ShieldAlert className="h-4 w-4 text-[#D97706]" />
+            <ShieldAlert className="h-4 w-4 shrink-0 text-[#D97706]" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-[#1F2937]">
+          <p className="mt-1.5 text-xl font-bold text-[#1F2937] sm:text-2xl">
             {summary.totalRecoveries}
           </p>
-          <p className="mt-1 text-xs text-[#6B7280]">
+          <p className="mt-1 text-[11px] text-[#6B7280] sm:text-xs">
             Returned to hub stock
           </p>
         </div>
 
-        <div className="rounded-lg border border-[#E5E7EB] bg-white p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold tracking-wider text-[#6B7280] uppercase">
+        <div className="rounded-lg border border-[#E5E7EB] bg-white p-3.5 sm:p-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate text-[11px] font-semibold tracking-wider text-[#6B7280] uppercase">
               Exchanges &amp; RSA
             </span>
-            <ArrowLeftRight className="h-4 w-4 text-[#2563EB]" />
+            <ArrowLeftRight className="h-4 w-4 shrink-0 text-[#2563EB]" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-[#1F2937]">
+          <p className="mt-1.5 text-xl font-bold text-[#1F2937] sm:text-2xl">
             {summary.totalExchanges}
           </p>
-          <p className="mt-1 text-xs text-[#6B7280]">
-            RSA Operations:{" "}
+          <p className="mt-1 text-[11px] text-[#6B7280] sm:text-xs">
+            RSA Ops:{" "}
             <span className="font-semibold text-[#1F2937]">
               {summary.rsaOperations}
             </span>
           </p>
         </div>
 
-        <div className="rounded-lg border border-[#E5E7EB] bg-white p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold tracking-wider text-[#6B7280] uppercase">
+        <div className="col-span-2 rounded-lg border border-[#E5E7EB] bg-white p-3.5 sm:p-4 md:col-span-1">
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate text-[11px] font-semibold tracking-wider text-[#6B7280] uppercase">
               Active in Field
             </span>
-            <Building2 className="h-4 w-4 text-[#166B5B]" />
+            <Building2 className="h-4 w-4 shrink-0 text-[#166B5B]" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-[#166B5B]">
+          <p className="mt-1.5 text-xl font-bold text-[#166B5B] sm:text-2xl">
             {summary.activeDeployedTotal}
           </p>
-          <p className="mt-1 text-xs text-[#6B7280]">
+          <p className="mt-1 text-[11px] text-[#6B7280] sm:text-xs">
             Rider: <span className="font-semibold text-[#1F2937]">{summary.activeDeployedRider}</span>{" "}
             · Vendor: <span className="font-semibold text-[#1F2937]">{summary.activeDeployedVendor}</span>
           </p>
@@ -351,16 +351,16 @@ export function DailyOperationsPage({
       {/* Main Directory Card */}
       <div className="rounded-lg border border-[#E5E7EB] bg-white">
         {/* Header Bar */}
-        <div className="flex flex-col gap-3 border-b border-[#E5E7EB] px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-col gap-3 border-b border-[#E5E7EB] px-4 py-3.5 sm:px-5 sm:py-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#B7DBD2] bg-[#E8F3F0] text-[#166B5B]">
               <ArrowLeftRight className="h-4 w-4" />
             </div>
-            <div>
-              <h2 className="text-sm font-semibold text-[#1F2937]">
+            <div className="min-w-0">
+              <h2 className="truncate text-sm font-semibold text-[#1F2937]">
                 Daily Operations
               </h2>
-              <p className="text-xs text-[#6B7280]">
+              <p className="truncate text-xs text-[#6B7280]">
                 {canManage
                   ? userHubName
                     ? `Manage deployments, returns, recoveries & exchanges for ${userHubName}`
@@ -370,58 +370,62 @@ export function DailyOperationsPage({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <input
-              type="date"
-              value={selectedDate}
-              onChange={(e) => {
-                if (e.target.value) handleDateChange(e.target.value);
-              }}
-              aria-label="Filter operations by date"
-              className="h-8 rounded-md border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#1F2937] focus:border-[#166B5B] focus:outline-none"
-            />
-
-            <button
-              type="button"
-              onClick={handleRefresh}
-              disabled={loading}
-              aria-label="Refresh daily operations"
-              title="Refresh"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F7F9FA] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <RefreshCw
-                className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="flex items-center gap-2">
+              <input
+                type="date"
+                value={selectedDate}
+                onChange={(e) => {
+                  if (e.target.value) handleDateChange(e.target.value);
+                }}
+                aria-label="Filter operations by date"
+                className="h-8 min-w-0 flex-1 rounded-md border border-[#E5E7EB] bg-white px-2.5 text-xs font-medium text-[#1F2937] focus:border-[#166B5B] focus:outline-none sm:w-auto sm:flex-initial"
               />
-            </button>
 
-            <Link
-              href="/eod-report"
-              className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-white px-3 text-xs font-semibold text-[#1F2937] hover:border-[#166B5B] hover:text-[#166B5B]"
-            >
-              <ClipboardCheck className="h-3.5 w-3.5 text-[#166B5B]" />
-              <span>EOD Report</span>
-            </Link>
-
-            {canManage && (
               <button
                 type="button"
-                onClick={() => handleOpenNewModal()}
-                className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-[#166B5B] px-3 text-xs font-semibold text-white hover:bg-[#115447]"
+                onClick={handleRefresh}
+                disabled={loading}
+                aria-label="Refresh daily operations"
+                title="Refresh"
+                className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F7F9FA] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <Plus className="h-3.5 w-3.5" />
-                New Operation
+                <RefreshCw
+                  className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`}
+                />
               </button>
-            )}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Link
+                href="/eod-report"
+                className="inline-flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#E5E7EB] bg-white px-3 text-xs font-semibold text-[#1F2937] whitespace-nowrap hover:border-[#166B5B] hover:text-[#166B5B] sm:flex-initial"
+              >
+                <ClipboardCheck className="h-3.5 w-3.5 text-[#166B5B]" />
+                <span>EOD Report</span>
+              </Link>
+
+              {canManage && (
+                <button
+                  type="button"
+                  onClick={() => handleOpenNewModal()}
+                  className="inline-flex h-8 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#166B5B] px-3 text-xs font-semibold text-white whitespace-nowrap hover:bg-[#115447] sm:flex-initial"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  New Operation
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
         {/* Sub-bar: View Switcher & Filters */}
-        <div className="flex flex-col gap-3 border-b border-[#E5E7EB] bg-[#F7F9FA] px-5 py-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col gap-2.5 border-b border-[#E5E7EB] bg-[#F7F9FA] px-4 py-3 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
             <button
               type="button"
               onClick={() => setActiveTab("log")}
-              className={`cursor-pointer rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`cursor-pointer rounded-md border px-3 py-1.5 text-center text-xs font-semibold whitespace-nowrap transition-colors ${
                 activeTab === "log"
                   ? "border-[#166B5B] bg-[#166B5B] text-white"
                   : "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F3F4F6]"
@@ -432,7 +436,7 @@ export function DailyOperationsPage({
             <button
               type="button"
               onClick={() => setActiveTab("deployed")}
-              className={`cursor-pointer rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`cursor-pointer rounded-md border px-3 py-1.5 text-center text-xs font-semibold whitespace-nowrap transition-colors ${
                 activeTab === "deployed"
                   ? "border-[#166B5B] bg-[#166B5B] text-white"
                   : "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F3F4F6]"
@@ -442,14 +446,14 @@ export function DailyOperationsPage({
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto sm:flex-wrap">
             {activeTab === "log" &&
               (["All", ...OPERATION_TYPES] as const).map((opType) => (
                 <button
                   key={opType}
                   type="button"
                   onClick={() => setOperationFilter(opType)}
-                  className={`cursor-pointer rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
+                  className={`shrink-0 cursor-pointer rounded-md border px-2 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
                     operationFilter === opType
                       ? "border-[#166B5B] bg-[#E8F3F0] text-[#166B5B]"
                       : "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F3F4F6]"
@@ -459,14 +463,16 @@ export function DailyOperationsPage({
                 </button>
               ))}
 
-            <span className="mx-1 hidden h-4 w-px bg-[#E5E7EB] sm:inline-block" />
+            {activeTab === "log" && (
+              <span className="mx-1 h-4 w-px shrink-0 bg-[#E5E7EB]" />
+            )}
 
             {(["All", ...PARTY_TYPES] as const).map((party) => (
               <button
                 key={party}
                 type="button"
                 onClick={() => setPartyFilter(party)}
-                className={`cursor-pointer rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
+                className={`shrink-0 cursor-pointer rounded-md border px-2 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
                   partyFilter === party
                     ? "border-[#1F2937] bg-[#1F2937] text-white"
                     : "border-[#E5E7EB] bg-white text-[#4B5563] hover:bg-[#F3F4F6]"
@@ -480,7 +486,7 @@ export function DailyOperationsPage({
 
         {/* Table Content */}
         {activeTab === "log" ? (
-          <div className="no-scrollbar overflow-x-auto">
+          <div className="no-scrollbar overflow-x-auto touch-pan-x">
             <table className="w-full min-w-[1000px] border-collapse text-left whitespace-nowrap">
               <thead>
                 <tr className="border-b border-[#E5E7EB] bg-[#F7F9FA] text-[11px] font-semibold tracking-wider text-[#6B7280] uppercase">
@@ -589,7 +595,7 @@ export function DailyOperationsPage({
             </table>
           </div>
         ) : (
-          <div className="no-scrollbar overflow-x-auto">
+          <div className="no-scrollbar overflow-x-auto touch-pan-x">
             <table className="w-full min-w-[920px] border-collapse text-left whitespace-nowrap">
               <thead>
                 <tr className="border-b border-[#E5E7EB] bg-[#F7F9FA] text-[11px] font-semibold tracking-wider text-[#6B7280] uppercase">

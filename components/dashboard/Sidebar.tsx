@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -59,6 +59,25 @@ export function Sidebar({
   const roleLabel = AUTH_ROLE_LABELS[userRole];
   const isHubUser =
     userRole === "hub_manager" || userRole === "hub_operator";
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onCloseMobile();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileOpen, onCloseMobile]);
   const statusCardEyebrow =
     isHubUser && userHubName ? roleLabel : "Access Role";
   const statusCardTitle = isHubUser && userHubName ? userHubName : roleLabel;
@@ -200,7 +219,7 @@ export function Sidebar({
       {/* Navigation Links */}
       <nav
         aria-label="Dashboard navigation"
-        className="flex-1 space-y-6 overflow-y-auto px-3 py-5"
+        className="flex-1 space-y-6 overflow-y-auto overscroll-contain px-3 py-5"
       >
         {renderNavGroup("Operations", operationsItems, isCompact)}
         {renderNavGroup("Management", managementItems, isCompact)}
@@ -243,7 +262,7 @@ export function Sidebar({
           collapsed ? "w-[72px]" : "w-64"
         }`}
       >
-        <div className="sticky top-0 h-screen">{sidebarBody(collapsed, false)}</div>
+        <div className="sticky top-0 h-dvh">{sidebarBody(collapsed, false)}</div>
       </aside>
 
       {/* Mobile Drawer Overlay */}
@@ -255,10 +274,10 @@ export function Sidebar({
           aria-label="Mobile Navigation"
         >
           <div
-            className="fixed inset-0 bg-[#1F2937]/40"
+            className="fixed inset-0 bg-[#1F2937]/40 backdrop-blur-[1px]"
             onClick={onCloseMobile}
           />
-          <aside className="relative z-10 h-full w-64 border-r border-[#E5E7EB] bg-white">
+          <aside className="relative z-10 h-dvh w-[min(82vw,17.5rem)] border-r border-[#E5E7EB] bg-white shadow-xl">
             {sidebarBody(false, true)}
           </aside>
         </div>

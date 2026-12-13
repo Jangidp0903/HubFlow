@@ -62,7 +62,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
 
   return (
     <DashboardSearchContext.Provider value={searchQuery}>
-      <div className="flex min-h-screen bg-[#F7F9FA] text-[#1F2937] print:block print:min-h-0 print:bg-white">
+      <div className="flex min-h-dvh overflow-x-clip bg-[#F7F9FA] text-[#1F2937] print:block print:min-h-0 print:bg-white">
         <Sidebar
           collapsed={sidebarCollapsed}
           onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
@@ -83,7 +83,7 @@ export function DashboardShell({ user, children }: DashboardShellProps) {
             onSearchChange={setSearchQuery}
           />
 
-          <main className="flex-1 bg-[#F7F9FA] p-4 sm:p-6 print:bg-white print:p-0">
+          <main className="flex-1 bg-[#F7F9FA] p-3 sm:p-5 lg:p-6 print:bg-white print:p-0">
             <div className="mx-auto max-w-7xl print:max-w-none">{children}</div>
           </main>
         </div>
